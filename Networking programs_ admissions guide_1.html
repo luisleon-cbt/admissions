@@ -7,11 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..700&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
-/* VOICE: a calm desk reference an admissions advisor keeps open during calls.
+/* VOICE: a calm desk reference an admissions advisor keeps open during calls, in English or Spanish.
    IDEA: the program as a ladder of six terms, read like a course catalog spread.
-   PICTURE: the clickable six-term pathway, gold for the diploma year, blue after.
+   PICTURE: the clickable six-term pathway, gold for the diploma terms, blue after.
    COLOUR and TYPE: CBT navy, sky blue and gold; Rubik headings, Nunito Sans text.
-   LAYOUT: pathway first, then fit finder, certifications, answers and pitch. */
+   LAYOUT: language switch in the sticky bar; pathway, course details, fit finder, certifications, answers, pitch. */
 :root{color-scheme:light dark;--bg:light-dark(#F6F7FA,#12152B);--panel:light-dark(#FFFFFE,#1C2045);--ink:light-dark(#283068,#EEF0F8);--body:light-dark(#474C66,#C6CAE0);--muted:light-dark(#5F6274,#A3A8C6);--line:light-dark(#D9DCE8,#323866);--navy:#283068;--sky:light-dark(#1A6C96,#6CC6EC);--skyfill:light-dark(#E3F3FA,#1F3554);--gold:#E0B840;--goldfill:light-dark(#FBF4DD,#3A3420);--on:light-dark(#283068,#12152B)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
@@ -40,23 +40,30 @@ header p{color:#CDD2EA;max-width:62ch;margin-top:14px;font-size:17px}
 .fact b{display:block;font-family:'Rubik',Arial,sans-serif;font-size:26px;color:#E0B840;line-height:1.1}
 .fact span{font-size:14px;color:#CDD2EA}
 nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
+nav .wrap{display:flex;gap:4px;align-items:center;padding:6px max(5vw,16px);flex-wrap:wrap}
+.links{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto}
 nav a{flex:none;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:700;border-radius:8px}
 nav a:hover{background:var(--skyfill)}
+.lng{display:flex;gap:6px;flex:none;margin-left:auto}
+.lng .pill{min-height:40px;padding:6px 14px;font-size:14px}
 @media(max-width:900px){nav{position:static}}
 </style>
 <header class="band"><div class="wrap hrow">
-<div><h1>Networking programs: admissions guide</h1>
-<p>One path, two credentials. Every student starts with the same two diploma terms. Use this page during calls to match prospects, look up courses, check certifications and answer questions accurately.</p></div>
+<div><h1 data-i="h1">Networking programs: admissions guide</h1>
+<p data-i="hintro">One path, two credentials. Every student starts with the same two diploma terms. Use this page during calls to match prospects, look up courses, check certifications and answer questions accurately.</p></div>
 <div class="facts">
-<div class="fact"><b>24</b><span>diploma credits, 2 terms</span></div>
-<div class="fact"><b>68</b><span>associate credits, 6 terms</span></div>
-<div class="fact"><b>4 wk</b><span>per course</span></div>
-<div class="fact"><b>0</b><span>courses repeated to continue</span></div>
+<div class="fact"><b>24</b><span data-i="f1">diploma credits, 2 terms</span></div>
+<div class="fact"><b>68</b><span data-i="f2">associate credits, 6 terms</span></div>
+<div class="fact"><b data-i="f3b">4 wk</b><span data-i="f3">per course</span></div>
+<div class="fact"><b>0</b><span data-i="f4">courses repeated to continue</span></div>
 </div>
 </div></header>
 <nav aria-label="Sections"><div class="wrap">
-<a href="#pathway">Pathway</a><a href="#courses">Course details</a><a href="#fit">Fit finder</a><a href="#certs">Certifications</a><a href="#answers">Answers</a><a href="#pitch">Pitch</a>
+<div class="links"><a href="#pathway" data-i="n1">Pathway</a><a href="#courses" data-i="n2">Course details</a><a href="#fit" data-i="n3">Fit finder</a><a href="#certs" data-i="n4">Certifications</a><a href="#answers" data-i="n5">Answers</a><a href="#pitch" data-i="n6">Pitch</a></div>
+<div class="lng" role="group" aria-label="Language / Idioma">
+<button class="pill" data-lang="en" aria-pressed="true" lang="en">English</button>
+<button class="pill" data-lang="es" aria-pressed="false" lang="es">Español</button>
+</div>
 </div></nav>
 
 <style>
@@ -67,7 +74,7 @@ nav a:hover{background:var(--skyfill)}
 .term.dip{background:var(--goldfill);border-color:#E0B840}
 .term.asc{background:var(--skyfill);border-color:var(--sky)}
 .term.dim{opacity:.35}
-.term h3{font-size:17px;display:flex;justify-content:space-between;gap:6px}
+.term h3{font-size:17px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .term h3 small{font-family:'Nunito Sans',Arial,sans-serif;font-weight:600;font-size:13px;color:var(--muted)}
 .chip{text-align:left;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14px;font-weight:600;line-height:1.3}
 .chip:hover,.chip[aria-pressed=true]{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
@@ -83,16 +90,16 @@ nav a:hover{background:var(--skyfill)}
 @media(max-width:480px){.ladder{grid-template-columns:1fr}}
 </style>
 <section class="band" id="pathway"><div class="wrap">
-<h2>The pathway, term by term</h2>
-<p class="intro">Terms 1 and 2 are the diploma. Terms 3 to 6 complete the associate. Tap any course to see what students do in it and how to describe it to a prospect.</p>
+<h2 data-i="pwh">The pathway, term by term</h2>
+<p class="intro" data-i="pwi">Terms 1 and 2 are the diploma. Terms 3 to 6 complete the associate. Tap any course to see what students do in it and how to describe it to a prospect.</p>
 <div class="ptools" role="group" aria-label="Show program">
-<span class="lbl">Show:</span>
-<button class="pill" data-mode="all" aria-pressed="true">Full associate</button>
-<button class="pill" data-mode="dip" aria-pressed="false">Diploma only</button>
+<span class="lbl" data-i="show">Show:</span>
+<button class="pill" data-mode="all" aria-pressed="true" data-i="mall">Full associate</button>
+<button class="pill" data-mode="dip" aria-pressed="false" data-i="mdip">Diploma only</button>
 </div>
 <div class="ladder" id="ladder"></div>
 <div class="detail" id="detail" aria-live="polite"></div>
-<p class="note">Courses run in four-week blocks. Credit total: 24 for the diploma, plus 44 for the associate, 68 in all. Based on the revised ANA program proposal and its course sequence map.</p>
+<p class="note" data-i="pwn">Courses run in four-week blocks. Credit total: 24 for the diploma, plus 44 for the associate, 68 in all. Based on the revised ANA program proposal and its course sequence map.</p>
 </div></section>
 
 <style>
@@ -117,13 +124,13 @@ nav a:hover{background:var(--skyfill)}
 @media(max-width:900px){.spot{grid-template-columns:1fr}.tabs{flex-direction:row;overflow-x:auto;padding-bottom:4px}.tab{flex:none}.scols{grid-template-columns:1fr}}
 </style>
 <section class="band" id="courses" style="background:var(--panel)"><div class="wrap">
-<h2>Inside the networking courses and Applied Generative AI</h2>
-<p class="intro">Detail for the courses prospects ask about most. Pick a course to see what students learn, what they do in the lab, how AI is used, and how to talk about it.</p>
+<h2 data-i="coh">Inside the networking courses and Applied Generative AI</h2>
+<p class="intro" data-i="coi">Detail for the courses prospects ask about most. Pick a course to see what students learn, what they do in the lab, how AI is used, and how to talk about it.</p>
 <div class="spot">
 <div class="tabs" role="tablist" aria-label="Courses" id="tabs"></div>
 <div class="scard" id="scard" role="tabpanel" aria-live="polite"></div>
 </div>
-<p class="note">Topic lists follow the course descriptions in the revised ANA proposal and the Cisco Networking Academy CCNA courses. Items marked <span class="plan" style="margin:0">planned</span> come from the generative AI layer drafted for the program in October 2026 and are not yet in the approved course documents.</p>
+<p class="note" data-i="con">Topic lists follow the course descriptions in the revised ANA proposal and the Cisco Networking Academy CCNA courses. Items marked <span class="plan" style="margin:0">planned</span> come from the generative AI layer drafted for the program in October 2026 and are not yet in the approved course documents.</p>
 </div></section>
 
 <style>
@@ -145,29 +152,29 @@ nav a:hover{background:var(--skyfill)}
 @media(max-width:900px){.fitgrid{grid-template-columns:1fr}.result{position:static}}
 </style>
 <section class="band" id="fit" style="background:var(--panel)"><div class="wrap">
-<h2>Fit finder</h2>
-<p class="intro">Ask the prospect these questions. The recommendation updates as you go.</p>
+<h2 data-i="fith">Fit finder</h2>
+<p class="intro" data-i="fiti">Ask the prospect these questions. The recommendation updates as you go.</p>
 <div class="fitgrid">
 <form id="fitform" onsubmit="return false">
-<div class="q"><fieldset><legend>How soon do they want to be working in IT?</legend><div class="opts">
-<label><input type="radio" name="when" value="year">As soon as possible</label>
-<label><input type="radio" name="when" value="two">Two years of study is fine</label>
+<div class="q"><fieldset><legend data-i="q1">How soon do they want to be working in IT?</legend><div class="opts">
+<label><input type="radio" name="when" value="year"><span data-i="oyear">As soon as possible</span></label>
+<label><input type="radio" name="when" value="two"><span data-i="otwo">Two years of study is fine</span></label>
 </div></fieldset></div>
-<div class="q"><fieldset><legend>Do they want a college degree?</legend><div class="opts">
-<label><input type="radio" name="degree" value="yes">Yes</label>
-<label><input type="radio" name="degree" value="no">Not important to them</label>
+<div class="q"><fieldset><legend data-i="q2">Do they want a college degree?</legend><div class="opts">
+<label><input type="radio" name="degree" value="yes"><span data-i="oyes">Yes</span></label>
+<label><input type="radio" name="degree" value="no"><span data-i="ono">Not important to them</span></label>
 </div></fieldset></div>
-<div class="q"><fieldset><legend>What IT background do they have?</legend><div class="opts">
-<label><input type="radio" name="bg" value="none">None</label>
-<label><input type="radio" name="bg" value="some">Some, self-taught</label>
-<label><input type="radio" name="bg" value="work">Works in IT now</label>
-<label><input type="radio" name="bg" value="cert">Already holds a certification</label>
+<div class="q"><fieldset><legend data-i="q3">What IT background do they have?</legend><div class="opts">
+<label><input type="radio" name="bg" value="none"><span data-i="onone">None</span></label>
+<label><input type="radio" name="bg" value="some"><span data-i="osome">Some, self-taught</span></label>
+<label><input type="radio" name="bg" value="work"><span data-i="owork">Works in IT now</span></label>
+<label><input type="radio" name="bg" value="cert"><span data-i="ocert">Already holds a certification</span></label>
 </div></fieldset></div>
-<div class="q"><fieldset><legend>Are they interested in AI and data?</legend><div class="opts">
-<label><input type="radio" name="ai" value="yes">Yes</label>
-<label><input type="radio" name="ai" value="no">Not especially</label>
+<div class="q"><fieldset><legend data-i="q4">Are they interested in AI and data?</legend><div class="opts">
+<label><input type="radio" name="ai" value="yes"><span data-i="oyes2">Yes</span></label>
+<label><input type="radio" name="ai" value="no"><span data-i="onesp">Not especially</span></label>
 </div></fieldset></div>
-<button type="button" class="reset" id="fitreset">Clear answers</button>
+<button type="button" class="reset" id="fitreset" data-i="reset">Clear answers</button>
 </form>
 <div class="result" id="result" aria-live="polite"></div>
 </div>
@@ -181,28 +188,7 @@ nav a:hover{background:var(--skyfill)}
 .ccard h3{font-size:24px;margin-bottom:10px}
 .opt{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 .opt b{flex:none;min-width:9.5em;color:var(--ink)}
-.flag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--goldfill);color:light-dark(#6B4F00,#E0B840);margin-left:6px}
 @media(max-width:760px){.cgrid{grid-template-columns:1fr}.opt{flex-direction:column;gap:2px}}
-</style>
-<section class="band" id="certs"><div class="wrap">
-<h2>Certifications</h2>
-<p class="intro">The diploma prepares students for CompTIA Network+. The associate adds Cisco CCNA 200-301 and CompTIA Security+. Courses build exam preparation in; earning the diploma or degree does not depend on passing an outside exam, and the student earns each certification by passing it.</p>
-<div class="cgrid">
-<div class="ccard g">
-<p class="k">Diploma</p>
-<h3>CompTIA Network+ (N10-009)</h3>
-<p>Prepared in Network Essentials and Network+ Certification Prep, with the exam at the end of Term 2.</p>
-<div class="opt" style="margin-top:12px"><b>Head start</b><span>The Term 2 cybersecurity course teaches to Security+, so diploma students begin that preparation too.</span></div>
-<div class="opt"><b>A+</b><span>No longer part of either program. Network+ is now the starting certification.</span></div>
-</div>
-<div class="ccard b">
-<p class="k">Associate adds</p>
-<h3>Security+ and Cisco CCNA</h3>
-<div class="opt"><b>CompTIA Security+</b><span>SY0-701. Exam at the end of Term 2 or during Term 3.</span></div>
-<div class="opt"><b>Cisco CCNA 200-301</b><span>Three CCNA courses in order, Terms 3 to 5. Exam at the end of Term 5. A demanding exam, so never present passing it as guaranteed.</span></div>
-</div>
-</div>
-<style>
 .egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
 .ecard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 .ecard h3{font-size:20px;margin-bottom:8px}
@@ -221,27 +207,45 @@ nav a:hover{background:var(--skyfill)}
 .enote{font-size:14px;color:var(--muted);margin-top:10px}.enote a{color:var(--sky);font-weight:700}
 @media(max-width:760px){.egrid{grid-template-columns:1fr}}
 </style>
-<h3 style="margin-top:32px;font-size:22px">The exams at a glance</h3>
+<section class="band" id="certs"><div class="wrap">
+<h2 data-i="ceh">Certifications</h2>
+<p class="intro" data-i="cei">The diploma prepares students for CompTIA Network+. The associate adds Cisco CCNA 200-301 and CompTIA Security+. Courses build exam preparation in; earning the diploma or degree does not depend on passing an outside exam, and the student earns each certification by passing it.</p>
+<div class="cgrid">
+<div class="ccard g">
+<p class="k" data-i="cdk">Diploma</p>
+<h3>CompTIA Network+ (N10-009)</h3>
+<p data-i="cdp">Prepared in Network Essentials and Network+ Certification Prep, with the exam at the end of Term 2.</p>
+<div class="opt" style="margin-top:12px"><b data-i="hsb">Head start</b><span data-i="hs">The Term 2 cybersecurity course teaches to Security+, so diploma students begin that preparation too.</span></div>
+<div class="opt"><b>A+</b><span data-i="ap">No longer part of either program. Network+ is now the starting certification.</span></div>
+</div>
+<div class="ccard b">
+<p class="k" data-i="cak">Associate adds</p>
+<h3 data-i="cah">Security+ and Cisco CCNA</h3>
+<div class="opt"><b>CompTIA Security+</b><span data-i="sp">SY0-701. Exam at the end of Term 2 or during Term 3.</span></div>
+<div class="opt"><b>Cisco CCNA 200-301</b><span data-i="cc">Three CCNA courses in order, Terms 3 to 5. Exam at the end of Term 5. A demanding exam, so never present passing it as guaranteed.</span></div>
+</div>
+</div>
+<h3 style="margin-top:32px;font-size:22px" data-i="exh">The exams at a glance</h3>
 <div class="egrid">
 <div class="ecard">
 <h3>CompTIA Network+ (N10-009)</h3>
-<div class="facts2"><span>90 minutes</span><span>Up to 90 questions</span><span>Pass: 720 of 900</span><span>Includes simulations</span></div>
-<p style="font-size:15px;margin-bottom:12px">Multiple choice plus performance-based questions, where candidates solve problems in a simulated environment.</p>
+<div class="facts2"><span data-i="np1">90 minutes</span><span data-i="np2">Up to 90 questions</span><span data-i="np3">Pass: 720 of 900</span><span data-i="np4">Includes simulations</span></div>
+<p style="font-size:15px;margin-bottom:12px" data-i="npp">Multiple choice plus performance-based questions, where candidates solve problems in a simulated environment.</p>
 <div id="npbars"></div>
-<p class="enote">Launched June 2024. CompTIA usually retires a version about three years after launch (estimated 2027); the courses move to the new version when it arrives.</p>
+<p class="enote" data-i="npn">Launched June 2024. CompTIA usually retires a version about three years after launch (estimated 2027); the courses move to the new version when it arrives.</p>
 </div>
 <div class="ecard">
 <h3>Cisco CCNA (200-301)</h3>
-<div class="facts2"><span>120 minutes</span><span>One exam, no prerequisite</span></div>
+<div class="facts2"><span data-i="cc1">120 minutes</span><span data-i="cc2">One exam, no prerequisite</span></div>
 <div class="vt" role="group" aria-label="CCNA version">
-<button class="pill" data-v="v1" aria-pressed="false">v1.1 · through Feb 2, 2027</button>
-<button class="pill" data-v="v2" aria-pressed="true">v2.0 · from Feb 3, 2027</button>
+<button class="pill" data-v="v1" aria-pressed="false" data-i="v1">v1.1 · through Feb 2, 2027</button>
+<button class="pill" data-v="v2" aria-pressed="true" data-i="v2">v2.0 · from Feb 3, 2027</button>
 </div>
 <div id="ccbars"></div>
 <p class="enote" id="ccnote"></p>
 </div>
 </div>
-<p class="enote">Sources: <a href="https://www.comptia.org/certifications/network">CompTIA Network+ exam page</a> and <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf">Cisco CCNA v2.0 exam topics</a>, checked December 2026. Exam fees are not listed here; refer cost questions to administration.</p>
+<p class="enote" data-i="src">Sources: <a href="https://www.comptia.org/certifications/network">CompTIA Network+ exam page</a> and <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf">Cisco CCNA v2.0 exam topics</a>, checked December 2026. Exam fees are not listed here; refer cost questions to administration.</p>
 </div></section>
 
 <style>
@@ -253,14 +257,10 @@ details p{padding:0 18px 16px}
 .empty{color:var(--muted);padding:12px 0}
 </style>
 <section class="band" id="answers" style="background:var(--panel)"><div class="wrap">
-<h2>Answers to common questions</h2>
-<p class="intro">Search by keyword. Switch language to read the answer the way you would say it to a Spanish-speaking prospect.</p>
+<h2 data-i="anh">Answers to common questions</h2>
+<p class="intro" data-i="ani">Search by keyword. Each answer is written the way you would say it to a prospect; use the language switch at the top for English or Spanish.</p>
 <div class="atools">
 <input class="search" id="q" type="search" placeholder="Search: CCNA, A+, cost, experience, AI…" aria-label="Search questions">
-<div role="group" aria-label="Language">
-<button class="pill" data-lang="en" aria-pressed="true">English</button>
-<button class="pill" data-lang="es" aria-pressed="false">Español</button>
-</div>
 </div>
 <div id="faq"></div>
 </div></section>
@@ -280,17 +280,17 @@ footer p{font-size:14px;color:var(--muted);max-width:1240px;margin:0 auto}
 @media(max-width:900px){.pgrid{grid-template-columns:1fr}}
 </style>
 <section class="band" id="pitch"><div class="wrap">
-<h2>The 30-second pitch</h2>
-<p class="intro">Say it in your own words, but keep the order: today’s jobs, two terms to a diploma, nothing wasted if they continue, hands-on learning.</p>
+<h2 data-i="pih">The 30-second pitch</h2>
+<p class="intro" data-i="pii">Say it in your own words, but keep the order: today’s jobs, two terms to a diploma, nothing wasted if they continue, hands-on learning.</p>
 <div class="pgrid">
 <div class="pitchbox"><p id="pitchtext"></p><button class="copy" id="copybtn">Copy pitch</button></div>
 <div class="rules">
-<div class="rule yes"><h3>Say this</h3><ul>
+<div class="rule yes"><h3 data-i="yh">Say this</h3><ul data-i="yul">
 <li>Every diploma course counts toward the associate, with no repeats.</li>
 <li>Courses are aligned to current certification exam versions.</li>
 <li>Hands-on labs in every course.</li>
 <li>Generative AI skills with Microsoft Copilot from Term 1.</li></ul></div>
-<div class="rule no"><h3>Don’t promise this</h3><ul>
+<div class="rule no"><h3 data-i="nh">Don’t promise this</h3><ul data-i="nul">
 <li>A passed exam: we prepare, the student earns it.</li>
 <li>A+ certification: it is no longer part of either program.</li>
 <li>A job, a placement or a salary figure.</li>
@@ -299,168 +299,219 @@ footer p{font-size:14px;color:var(--muted);max-width:1240px;margin:0 auto}
 </div>
 </div></section>
 
-<footer><p>Prepared by Prof. Luis De Leon, Faculty Lead, Networking Programs, CBT Technology Institute, Flagler Campus. Course content follows the revised ANA program proposal and the Associate Sequence Map. Confirm tuition and the cohort calendar with the admissions director before quoting them.</p></footer>
+<footer><p data-i="foot">Prepared by Prof. Luis De Leon, Faculty Lead, Networking Programs, CBT Technology Institute, Flagler Campus. Course content follows the revised ANA program proposal and the Associate Sequence Map. Confirm tuition and the cohort calendar with the admissions director before quoting them.</p></footer>
 
 <script>
 {
+const U={
+ title:'Programas de redes: guía de admisiones',
+ h1:'Programas de redes: guía de admisiones',
+ hintro:'Un camino, dos credenciales. Todos los estudiantes comienzan con los mismos dos términos del diploma. Use esta página durante las llamadas para orientar a los prospectos, consultar cursos, revisar certificaciones y responder preguntas con precisión.',
+ f1:'créditos del diploma, 2 términos',f2:'créditos del grado asociado, 6 términos',f3b:'4 sem',f3:'por curso',f4:'cursos repetidos al continuar',
+ n1:'Ruta',n2:'Detalle de cursos',n3:'Orientación',n4:'Certificaciones',n5:'Respuestas',n6:'Discurso',
+ pwh:'La ruta, término por término',
+ pwi:'Los términos 1 y 2 son el diploma. Los términos 3 a 6 completan el grado asociado. Toque cualquier curso para ver qué hacen los estudiantes y cómo describirlo a un prospecto.',
+ show:'Mostrar:',mall:'Grado asociado completo',mdip:'Solo diploma',
+ pwn:'Cada curso dura cuatro semanas. Total de créditos: 24 del diploma más 44 del grado asociado, 68 en total. Basado en la propuesta revisada del programa ANA y su mapa de secuencia de cursos.',
+ coh:'Dentro de los cursos de redes y Applied Generative AI',
+ coi:'Detalle de los cursos por los que más preguntan los prospectos. Elija un curso para ver qué aprenden los estudiantes, qué hacen en el laboratorio, cómo se usa la IA y cómo hablar de él.',
+ con:'Los temas siguen las descripciones de la propuesta revisada del programa ANA y los cursos CCNA de Cisco Networking Academy. Lo marcado como <span class="plan" style="margin:0">planificado</span> proviene de la capa de IA generativa redactada para el programa en octubre de 2026 y aún no forma parte de los documentos aprobados.',
+ fith:'Orientación del prospecto',fiti:'Haga estas preguntas al prospecto. La recomendación se actualiza a medida que responde.',
+ q1:'¿Qué tan pronto quiere trabajar en TI?',oyear:'Lo antes posible',otwo:'Puede estudiar dos años',
+ q2:'¿Desea un título universitario?',oyes:'Sí',ono:'No es importante para él o ella',
+ q3:'¿Qué experiencia en TI tiene?',onone:'Ninguna',osome:'Algo, aprendido por su cuenta',owork:'Trabaja en TI actualmente',ocert:'Ya tiene una certificación',
+ q4:'¿Le interesan la IA y los datos?',oyes2:'Sí',onesp:'No especialmente',reset:'Borrar respuestas',
+ ceh:'Certificaciones',
+ cei:'El diploma prepara para CompTIA Network+. El grado asociado suma Cisco CCNA 200-301 y CompTIA Security+. Los cursos incluyen la preparación para los exámenes; obtener el diploma o el grado no depende de aprobar un examen externo, y el estudiante obtiene cada certificación al aprobar su examen.',
+ cdk:'Diploma',cdp:'Se prepara en Network Essentials y Network+ Certification Prep, con el examen al final del término 2.',
+ hsb:'Ventaja inicial',hs:'El curso de ciberseguridad del término 2 enseña para Security+, así que los estudiantes del diploma también comienzan esa preparación.',
+ ap:'Ya no forma parte de ninguno de los dos programas. Network+ es ahora la certificación inicial.',
+ cak:'El grado asociado suma',cah:'Security+ y Cisco CCNA',
+ sp:'SY0-701. Examen al final del término 2 o durante el término 3.',
+ cc:'Tres cursos de CCNA en orden, del término 3 al 5. Examen al final del término 5. Es un examen exigente, así que nunca presente su aprobación como garantizada.',
+ exh:'Los exámenes de un vistazo',np1:'90 minutos',np2:'Hasta 90 preguntas',np3:'Aprobación: 720 de 900',np4:'Incluye simulaciones',
+ npp:'Preguntas de opción múltiple y preguntas prácticas, en las que el candidato resuelve problemas en un entorno simulado.',
+ npn:'Lanzado en junio de 2024. CompTIA suele retirar cada versión unos tres años después de su lanzamiento (estimado 2027); los cursos pasarán a la nueva versión cuando salga.',
+ cc1:'120 minutos',cc2:'Un examen, sin requisito previo',v1:'v1.1 · hasta el 2 de feb. de 2027',v2:'v2.0 · desde el 3 de feb. de 2027',
+ src:'Fuentes: <a href="https://www.comptia.org/certifications/network">página del examen CompTIA Network+</a> y <a href="https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf">temas del examen Cisco CCNA v2.0</a>, consultadas en diciembre de 2026. Los costos de los exámenes no se incluyen aquí; remita esas preguntas a la administración.',
+ anh:'Respuestas a preguntas frecuentes',
+ ani:'Busque por palabra clave. Cada respuesta está escrita como se la diría a un prospecto; use el selector de idioma de arriba para inglés o español.',
+ pih:'El discurso de 30 segundos',
+ pii:'Dígalo con sus propias palabras, pero mantenga el orden: los empleos de hoy, dos términos para el diploma, nada se pierde si continúa y aprendizaje práctico.',
+ yh:'Diga esto',
+ yul:'<li>Cada curso del diploma cuenta para el grado asociado, sin repetir cursos.</li><li>Los cursos están alineados con las versiones actuales de los exámenes de certificación.</li><li>Laboratorios prácticos en cada curso.</li><li>Habilidades de IA generativa con Microsoft Copilot desde el término 1.</li>',
+ nh:'No prometa esto',
+ nul:'<li>Un examen aprobado: nosotros preparamos, el estudiante lo obtiene.</li><li>La certificación A+: ya no forma parte de ninguno de los dos programas.</li><li>Un empleo, una colocación o una cifra de salario.</li><li>Vouchers de examen gratuitos, salvo que la administración lo confirme.</li>',
+ foot:'Preparado por el Prof. Luis De Leon, Faculty Lead de los programas de redes, CBT Technology Institute, campus de Flagler. El contenido de los cursos sigue la propuesta revisada del programa ANA y el Associate Sequence Map. Confirme la matrícula y el calendario de la cohorte con la dirección de admisiones antes de citarlos.'
+};
+const W={
+ en:{term:'Term',dip:'Diploma',both:'Diploma and associate',asc:'Associate',cr:'cr',credits:'credits',cert:'Certification link:',say:'How to say it',full:'Full course details',learn:'What students learn',hands:'Hands-on',ai:'AI in this course',plan:'planned',asks:'If a prospect asks',certl:'Certification link',rec:'Recommendation',lead:'Lead with:',copy:'Copy pitch',copied:'Copied',sel:'Select the text to copy',empty:'No question matches. Try a shorter word.',ph:'Search: CCNA, A+, cost, experience, AI…',newc:'New code',
+  ccv2:'The gold bar is new in v2.0. It covers agentic AI in network operations and choosing prompts for generative AI. Students who reach the exam in 2027 or later take this version.',
+  ccv1:'Current version until February 2, 2027. Its automation domain includes AI and machine learning in network operations.'},
+ es:{term:'Término',dip:'Diploma',both:'Diploma y grado asociado',asc:'Grado asociado',cr:'cr',credits:'créditos',cert:'Relación con la certificación:',say:'Cómo decirlo',full:'Detalle completo del curso',learn:'Qué aprenden',hands:'Práctica',ai:'IA en este curso',plan:'planificado',asks:'Si el prospecto pregunta',certl:'Relación con la certificación',rec:'Recomendación',lead:'Empiece con:',copy:'Copiar texto',copied:'Copiado',sel:'Seleccione el texto para copiarlo',empty:'Ninguna pregunta coincide. Pruebe con una palabra más corta.',ph:'Buscar: CCNA, A+, costo, experiencia, IA…',newc:'Código nuevo',
+  ccv2:'La barra dorada es nueva en la v2.0. Cubre la IA agéntica en las operaciones de red y cómo elegir prompts para IA generativa. Los estudiantes que lleguen al examen en 2027 o después presentarán esta versión.',
+  ccv1:'Versión vigente hasta el 2 de febrero de 2027. Su dominio de automatización incluye la IA y el aprendizaje automático en las operaciones de red.'}
+};
+// course: [code, name, {en:[desc,say,cert], es:[desc,say,cert]}]
 const T=[
  {t:1,cr:12,c:[
-  ['CET1485','Network Essentials','How networks work, from cables and Wi-Fi to IP addressing, aligned to Network+ N10-009.','“You start learning networking in your very first course.”','CompTIA Network+ foundations'],
-  ['CET1811','Windows Endpoint Administration','Set up, secure and manage Windows 10 and 11 computers, including cloud management with Microsoft Intune.','“This is the day-to-day work of an IT support team.”',''],
-  ['CGS1060C','Digital Productivity and AI Workflows','Microsoft 365 with Copilot for the writing and troubleshooting that IT work runs on.','“You use AI as a work tool from the first term.”',''],
-  ['ENC1100','English Composition I','College writing, with attention to clear technical communication.','“Strong writing is part of every IT job.”','']]},
- {t:2,cr:12,ms:['g','Diploma complete. Network+ exam; Security+ exam window opens'],c:[
-  ['CET1588','Network+ Certification Prep','Focused preparation for CompTIA Network+ N10-009, the credential both programs share.','“This course is built around passing Network+.”','CompTIA Network+ N10-009'],
-  ['New code','Cybersecurity (Security+)','Security fundamentals taught to CompTIA Security+ SY0-701. The same course counts in the associate.','“Every IT role now includes security.”','CompTIA Security+ SY0-701 (exam end of Term 2 or during Term 3)'],
-  ['CTS2321C','Linux Administration','Install and run Linux servers from the command line, aligned to CompTIA Linux+.','“Linux runs most servers on the internet.”',''],
-  ['CIS1081','Cloud Fundamentals (Azure)','Cloud concepts and Microsoft Azure services at the AZ-900 fundamentals level.','“Most companies run part of their IT in the cloud now.”','']]},
+  ['CET1485','Network Essentials',{en:['How networks work, from cables and Wi-Fi to IP addressing, aligned to Network+ N10-009.','“You start learning networking in your very first course.”','CompTIA Network+ foundations'],es:['Cómo funcionan las redes, desde los cables y el Wi-Fi hasta el direccionamiento IP, alineado con Network+ N10-009.','“Usted empieza a aprender redes desde su primer curso.”','Fundamentos de CompTIA Network+']}],
+  ['CET1811','Windows Endpoint Administration',{en:['Set up, secure and manage Windows 10 and 11 computers, including cloud management with Microsoft Intune.','“This is the day-to-day work of an IT support team.”',''],es:['Configurar, proteger y administrar computadoras con Windows 10 y 11, incluida la administración en la nube con Microsoft Intune.','“Este es el trabajo diario de un equipo de soporte de TI.”','']}],
+  ['CGS1060C','Digital Productivity and AI Workflows',{en:['Microsoft 365 with Copilot for the writing and troubleshooting that IT work runs on.','“You use AI as a work tool from the first term.”',''],es:['Microsoft 365 con Copilot para la redacción y la solución de problemas en las que se apoya el trabajo de TI.','“Usted usa la IA como herramienta de trabajo desde el primer término.”','']}],
+  ['ENC1100','English Composition I',{en:['College writing, with attention to clear technical communication.','“Strong writing is part of every IT job.”',''],es:['Redacción universitaria, con atención a la comunicación técnica clara.','“Escribir bien es parte de todo trabajo de TI.”','']}]]},
+ {t:2,cr:12,ms:['g',{en:'Diploma complete. Network+ exam; Security+ exam window opens',es:'Diploma completo. Examen Network+; se abre la ventana de Security+'}],c:[
+  ['CET1588','Network+ Certification Prep',{en:['Focused preparation for CompTIA Network+ N10-009, the credential both programs share.','“This course is built around passing Network+.”','CompTIA Network+ N10-009'],es:['Preparación enfocada para CompTIA Network+ N10-009, la credencial que comparten ambos programas.','“Este curso está diseñado para llegar listo al examen Network+.”','CompTIA Network+ N10-009']}],
+  ['NEW','Cybersecurity (Security+)',{en:['Security fundamentals taught to CompTIA Security+ SY0-701. The same course counts in the associate.','“Every IT role now includes security.”','CompTIA Security+ SY0-701 (exam end of Term 2 or during Term 3)'],es:['Fundamentos de seguridad enseñados para CompTIA Security+ SY0-701. El mismo curso cuenta en el grado asociado.','“Hoy todo puesto de TI incluye seguridad.”','CompTIA Security+ SY0-701 (examen al final del término 2 o durante el término 3)']}],
+  ['CTS2321C','Linux Administration',{en:['Install and run Linux servers from the command line, aligned to CompTIA Linux+.','“Linux runs most servers on the internet.”',''],es:['Instalar y operar servidores Linux desde la línea de comandos, alineado con CompTIA Linux+.','“Linux opera la mayoría de los servidores de internet.”','']}],
+  ['CIS1081','Cloud Fundamentals (Azure)',{en:['Cloud concepts and Microsoft Azure services at the AZ-900 fundamentals level.','“Most companies run part of their IT in the cloud now.”',''],es:['Conceptos de nube y servicios de Microsoft Azure a nivel de fundamentos (AZ-900).','“La mayoría de las empresas ya tiene parte de su TI en la nube.”','']}]]},
  {t:3,cr:12,c:[
-  ['CET1661','CCNA 1: Introduction to Networks','The first of three Cisco courses on the current CCNA 200-301 path. Students build networks in Cisco Packet Tracer.','“Your Cisco training starts here.”','Cisco CCNA 200-301, part 1'],
-  ['CET1722','Windows Server Administration','Windows Server 2022/2025 and Active Directory, the services companies run their users and devices on.','“This is where support work turns into administration.”',''],
-  ['COP530','Algorithmic Thinking with Python','Python scripting, data structures, JSON and API work, the base for network automation.','“You learn to write code with AI, not just use apps.”',''],
-  ['MAC1100','College Algebra','General education mathematics.','“Required for the degree.”','']]},
+  ['CET1661','CCNA 1: Introduction to Networks',{en:['The first of three Cisco courses on the current CCNA 200-301 path. Students build networks in Cisco Packet Tracer.','“Your Cisco training starts here.”','Cisco CCNA 200-301, part 1'],es:['El primero de tres cursos de Cisco en la ruta actual del CCNA 200-301. Los estudiantes construyen redes en Cisco Packet Tracer.','“Aquí comienza su formación en Cisco.”','Cisco CCNA 200-301, parte 1']}],
+  ['CET1722','Windows Server Administration',{en:['Windows Server 2022/2025 and Active Directory, the services companies run their users and devices on.','“This is where support work turns into administration.”',''],es:['Windows Server 2022/2025 y Active Directory, los servicios con los que las empresas administran usuarios y equipos.','“Aquí el trabajo de soporte se convierte en administración.”','']}],
+  ['COP530','Algorithmic Thinking with Python',{en:['Python scripting, data structures, JSON and API work, the base for network automation.','“You learn to write code with AI, not just use apps.”',''],es:['Programación en Python, estructuras de datos, JSON y trabajo con APIs, la base para la automatización de redes.','“Usted aprende a programar con IA, no solo a usar aplicaciones.”','']}],
+  ['MAC1100','College Algebra',{en:['General education mathematics.','“Required for the degree.”',''],es:['Matemáticas de educación general.','“Requisito del grado.”','']}]]},
  {t:4,cr:11,c:[
-  ['CTS1380','CCNA 2: Switching, Routing and Wireless','Configure Cisco switches and routers, VLANs, routing protocols and wireless networks. A 2-credit course.','“Real Cisco configuration, the core of a network administrator’s job.”','Cisco CCNA 200-301, part 2'],
-  ['CET1724','Cloud Networking','Virtual networks and identity and access management in Azure and AWS, building on Cloud Fundamentals.','“Networking skills for cloud environments.”',''],
-  ['CAI001','Applied Generative AI','Prompt design, context design, checking AI output and AI-assisted development.','“How to get dependable results from AI at work.”',''],
-  ['STA1001C','Statistical Reasoning','Statistics that prepare students for Data Sciences.','“The math behind data and AI.”','']]},
- {t:5,cr:12,ms:['b','Cisco CCNA 200-301 exam'],c:[
-  ['CET1617','CCNA 3: Enterprise Networking, Security and Automation','Enterprise routing, WAN concepts, network security and automation. Completes CCNA 200-301 preparation.','“This finishes the full CCNA preparation.”','Cisco CCNA 200-301, part 3'],
-  ['CAP768','Data Sciences','Working with real data in Python, plus SQL and databases.','“Data skills make a network administrator more valuable.”',''],
-  ['ENC1106','English Composition II','General education writing.','“Required for the degree.”',''],
-  ['HUM1030','Origins of Western Civilization','General education humanities.','“Required for the degree.”','']]},
- {t:6,cr:9,ms:['b','Associate degree complete'],c:[
-  ['CET1856','Network Automation','Automate network tasks with Python scripts, Ansible playbooks, REST APIs and AI-assisted development. Taken after Algorithmic Thinking with Python.','“You automate the network instead of configuring it one device at a time.”',''],
-  ['CAI505','AI and Data Science Applications I','Applying AI and data science to practical problems.','“You put AI to work on real problems.”',''],
-  ['CAI603','AI and Data Science Applications II (capstone)','A capstone project that brings the program together.','“You finish with a project you can show employers.”','']]}
+  ['CTS1380','CCNA 2: Switching, Routing and Wireless',{en:['Configure Cisco switches and routers, VLANs, routing protocols and wireless networks. A 2-credit course.','“Real Cisco configuration, the core of a network administrator’s job.”','Cisco CCNA 200-301, part 2'],es:['Configurar switches y routers Cisco, VLANs, protocolos de enrutamiento y redes inalámbricas. Curso de 2 créditos.','“Configuración real de Cisco, el centro del trabajo de un administrador de redes.”','Cisco CCNA 200-301, parte 2']}],
+  ['CET1724','Cloud Networking',{en:['Virtual networks and identity and access management in Azure and AWS, building on Cloud Fundamentals.','“Networking skills for cloud environments.”',''],es:['Redes virtuales y gestión de identidades y accesos en Azure y AWS, sobre la base de Cloud Fundamentals.','“Habilidades de redes para entornos en la nube.”','']}],
+  ['CAI001','Applied Generative AI',{en:['Prompt design, context design, checking AI output and AI-assisted development.','“How to get dependable results from AI at work.”',''],es:['Diseño de prompts, diseño de contexto, verificación de resultados de IA y desarrollo asistido por IA.','“Cómo obtener resultados confiables de la IA en el trabajo.”','']}],
+  ['STA1001C','Statistical Reasoning',{en:['Statistics that prepare students for Data Sciences.','“The math behind data and AI.”',''],es:['Estadística que prepara a los estudiantes para Data Sciences.','“Las matemáticas detrás de los datos y la IA.”','']}]]},
+ {t:5,cr:12,ms:['b',{en:'Cisco CCNA 200-301 exam',es:'Examen Cisco CCNA 200-301'}],c:[
+  ['CET1617','CCNA 3: Enterprise Networking, Security and Automation',{en:['Enterprise routing, WAN concepts, network security and automation. Completes CCNA 200-301 preparation.','“This finishes the full CCNA preparation.”','Cisco CCNA 200-301, part 3'],es:['Enrutamiento empresarial, conceptos de WAN, seguridad de red y automatización. Completa la preparación para el CCNA 200-301.','“Con este curso se completa toda la preparación para el CCNA.”','Cisco CCNA 200-301, parte 3']}],
+  ['CAP768','Data Sciences',{en:['Working with real data in Python, plus SQL and databases.','“Data skills make a network administrator more valuable.”',''],es:['Trabajo con datos reales en Python, además de SQL y bases de datos.','“Las habilidades con datos hacen más valioso a un administrador de redes.”','']}],
+  ['ENC1106','English Composition II',{en:['General education writing.','“Required for the degree.”',''],es:['Redacción de educación general.','“Requisito del grado.”','']}],
+  ['HUM1030','Origins of Western Civilization',{en:['General education humanities.','“Required for the degree.”',''],es:['Humanidades de educación general.','“Requisito del grado.”','']}]]},
+ {t:6,cr:9,ms:['b',{en:'Associate degree complete',es:'Grado asociado completo'}],c:[
+  ['CET1856','Network Automation',{en:['Automate network tasks with Python scripts, Ansible playbooks, REST APIs and AI-assisted development. Taken after Algorithmic Thinking with Python.','“You automate the network instead of configuring it one device at a time.”',''],es:['Automatizar tareas de red con scripts de Python, playbooks de Ansible, REST APIs y desarrollo asistido por IA. Se toma después de Algorithmic Thinking with Python.','“Usted automatiza la red en lugar de configurarla equipo por equipo.”','']}],
+  ['CAI505','AI and Data Science Applications I',{en:['Applying AI and data science to practical problems.','“You put AI to work on real problems.”',''],es:['Aplicar la IA y la ciencia de datos a problemas prácticos.','“Usted pone la IA a trabajar en problemas reales.”','']}],
+  ['CAI603','AI and Data Science Applications II (capstone)',{en:['A capstone project that brings the program together.','“You finish with a project you can show employers.”',''],es:['Un proyecto final que integra todo el programa.','“Usted termina con un proyecto que puede mostrar a los empleadores.”','']}]]}
 ];
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const lad=document.getElementById('ladder'),det=document.getElementById('detail');
-lad.innerHTML=T.map(x=>`<div class="term ${x.t<=2?'dip':'asc'} t${x.t}" data-t="${x.t}"><h3>Term ${x.t}<small>${x.t<=2?'Diploma · ':''}${x.cr} cr</small></h3>${x.c.map((c,i)=>`<button class="chip" data-k="${x.t}-${i}" aria-pressed="false">${esc(c[1])}</button>`).join('')}${x.ms?`<div class="ms ${x.ms[0]}">${esc(x.ms[1])}</div>`:''}</div>`).join('');
-function show(k){
- const [t,i]=k.split('-').map(Number),x=T[t-1],c=x.c[i];
- lad.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
- det.style.borderLeftColor=t<=2?'#E0B840':'';
- det.innerHTML=`<div><p class="code">${esc(c[0])} · Term ${t} · ${t<=2?'Diploma and associate':'Associate'}</p><h3 style="font-size:22px;margin:4px 0 8px">${esc(c[1])}</h3><p>${esc(c[2])}</p>${c[4]?`<p style="margin-top:10px"><b>Certification link:</b> ${esc(c[4])}</p>`:''}</div><div class="say"><b>How to say it</b>${esc(c[3])}${['CET1485','CET1588','CET1661','CTS1380','CET1617','CET1724','CET1856','CAI001'].includes(c[0])?`<button class="pill" style="margin-top:12px" data-goto="${esc(c[0])}">Full course details</button>`:''}</div>`;
-}
-lad.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(b.dataset.k)});
-show('1-0');
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('[data-mode]').forEach(o=>o.setAttribute('aria-pressed',o===b));
- lad.querySelectorAll('.term').forEach(el=>el.classList.toggle('dim',b.dataset.mode==='dip'&&+el.dataset.t>2));
-}));
-
-
 const S=[
- {c:'CET1485',n:'Network Essentials',t:1,cr:3,sum:'The networking foundation. Students learn how networks are built and how data moves, aligned to CompTIA Network+ N10-009.',
-  topics:['How LANs, WANs, wireless and cloud networks fit together','The OSI and TCP/IP models, in plain terms','Cabling, connectors and wireless standards','IPv4 and IPv6 addressing and subnetting','Core services such as DHCP and DNS','What switches, routers, firewalls and access points do','Basic network security'],
-  labs:'Network builds in Cisco Packet Tracer, subnetting drills, cabling and wireless exercises, and a short quiz every week.',
-  ai:'Copilot as a study partner that explains networking concepts. Students check every AI answer by hand and in Packet Tracer, and log the AI mistakes they catch.',
-  exam:'Network+ foundations, especially the Networking concepts domain (23% of the exam).',
-  say:'“In your very first course you learn how real networks work, and you build them in a simulator from week one.”',
-  q:['I have never touched a network. Will I be lost?','No. This course assumes no experience and starts from how a home or office network is put together.']},
- {c:'CET1588',n:'Network+ Certification Prep',t:2,cr:3,sum:'Focused preparation for CompTIA Network+ N10-009, the credential both programs share.',
-  topics:['Networking concepts (23% of the exam)','Network implementation (20%)','Network operations (19%)','Network security (14%)','Network troubleshooting (24%)','Practice with performance-based questions','Timed practice exams'],
-  labs:'Troubleshooting scenarios, performance-based question practice, a personal error log and full practice exams under exam conditions.',
-  ai:'Copilot builds personal study plans and extra practice questions mapped to the official N10-009 objectives. Practice exams are taken without AI.',
-  exam:'CompTIA Network+ N10-009, with the exam at the end of Term 2.',
-  say:'“This course is built around one goal: walking into the Network+ exam ready.”',
-  q:['Is the exam fee included?','Don’t promise it. Refer exam fee and voucher questions to administration or financial aid.']},
- {c:'CET1661',n:'CCNA 1: Introduction to Networks',t:3,cr:3,sum:'The first of three Cisco Networking Academy courses on the CCNA 200-301 path.',
-  topics:['Network components and protocols','Physical and data link layers, Ethernet switching','IPv4 and IPv6 addressing and subnetting','Transport and application layers','Basic switch and router configuration with Cisco IOS','Network security fundamentals'],
-  labs:'Students configure Cisco switches and routers in Packet Tracer and on lab equipment, then build and test a small network end to end.',
-  ai:'AI as an explainer for Cisco commands and show output. Students read the output first, compare their reading with Copilot’s, and settle any difference in Packet Tracer.',
-  exam:'Cisco CCNA 200-301, part 1 of 3.',
-  say:'“This is where you start working with Cisco equipment, the gear most companies run on.”',
-  q:['Do I need Network+ before CCNA?','The program puts Network+ first because it builds the foundation, but CCNA has no formal prerequisite.']},
- {c:'CTS1380',n:'CCNA 2: Switching, Routing and Wireless Essentials',t:4,cr:2,sum:'Making a company network work: switching and routing, plus wireless. A 2-credit course.',
-  topics:['VLANs and trunking','Inter-VLAN routing','Spanning Tree Protocol and EtherChannel','DHCPv4, DHCPv6 and SLAAC','First-hop redundancy (HSRP)','LAN security such as port security and DHCP snooping','Wireless LAN concepts and controller setup','Static routing'],
-  labs:'Break-fix scenarios in Packet Tracer and on lab gear: students find and repair faults in VLANs, trunks, spanning tree and routing.',
-  ai:'AI-assisted troubleshooting compared with the structured troubleshooting method. Students record each AI hypothesis and the fix they verified themselves.',
-  exam:'Cisco CCNA 200-301, part 2 of 3.',
-  say:'“This is the hands-on core of a network administrator’s job: making the company network work and keeping it working.”',
-  q:['Is this real Cisco training?','Yes. CCNA 1, 2 and 3 follow the Cisco Networking Academy CCNA courses, in order.']},
- {c:'CET1617',n:'CCNA 3: Enterprise Networking, Security and Automation',t:5,cr:3,sum:'Larger networks, security and automation. Completes CCNA 200-301 preparation.',
-  topics:['Single-area OSPFv2 routing','Network security concepts and access control lists','NAT for IPv4','WAN concepts, VPNs and IPsec','Quality of service (QoS)','Network management with SNMP and syslog','Network design and troubleshooting','Virtualization and software-defined networking','Automation with REST APIs and JSON'],
-  labs:'ACL and NAT design checked against written requirements, plus enterprise troubleshooting labs that include a first look at automation.',
-  ai:'AI and machine learning in network operations. From February 3, 2027, the CCNA exam (v2.0) has a full domain on AI and network operations (10%), including the role of agentic AI and choosing prompts for generative AI.',
-  exam:'Cisco CCNA 200-301, part 3 of 3. Exam at the end of Term 5.',
-  say:'“By the end of this course you have covered the entire CCNA, and the newest version of the exam even tests how network teams use AI.”',
-  q:['Which CCNA version will I take?','Anyone taking the exam on or after February 3, 2027 takes CCNA v2.0. Same exam number, same 120 minutes, with AI added.']},
- {c:'CET1724',n:'Cloud Networking',t:4,cr:3,sum:'Networking in the cloud with Microsoft Azure and Amazon Web Services, building on Cloud Fundamentals.',
-  topics:['Virtual networks in Azure (VNets) and AWS (VPCs)','Cloud subnets and routing','Security rules that control cloud traffic','Identity and access management (IAM)','Connecting company networks to the cloud','Comparing how Azure and AWS handle the same design'],
-  labs:'Students design and build cloud networks, then review security settings before anything goes live.',
-  ai:'AI-assisted cloud network design. Students find and fix the security gaps in an AI-generated network template before deploying it.',
-  exam:'Builds on the Azure fundamentals (AZ-900 level) covered in Cloud Fundamentals.',
-  say:'“Companies now run networks that live partly in the cloud. This course teaches you to build and secure those too.”',
-  q:['Do I need cloud experience first?','No. Cloud Fundamentals (Azure) in Term 2 comes before this course.']},
- {c:'CET1856',n:'Network Automation',t:6,cr:3,sum:'Automating network tasks with Python and Ansible, working through device APIs, instead of configuring devices one at a time. Taken after Algorithmic Thinking with Python.',
-  topics:['Python scripts for network tasks','Ansible playbooks for configuration changes','REST APIs and data formats such as JSON and YAML','Version control with Git','Testing changes in a sandbox before they reach real devices'],
-  labs:'A configuration change automated across lab devices, reviewed, tested in a sandbox and then applied.',
-  ai:'AI-assisted Python and Ansible development, with code review, tests, version control and human sign-off on every change. Every AI-generated line is reviewed before it runs.',
-  exam:'Builds on the automation topics in CCNA 3 and the Python course.',
-  say:'“Automation is what separates a network administrator who keeps up from one who falls behind.”',
-  q:['Do I need to know programming already?','No. Algorithmic Thinking with Python in Term 3 teaches the Python this course uses.']},
- {c:'CAI001',n:'Applied Generative AI',t:4,cr:3,ai1:1,sum:'How to get dependable results from generative AI at work, and how to use it safely. Part of the AI specialization track, applied to network and IT tasks.',
-  topics:['What generative AI tools do well and where they fail','Prompt design: role, task, format, constraints and examples','Context design: giving AI the right documents, configurations and logs','Checking AI output for accuracy and invented answers','Responsible use: privacy, protecting company data, the CBT AI policy and when not to use AI','AI-assisted development and everyday AI workflows'],
-  labs:'Students practice prompt and context design on real network and IT tasks and build a personal library of tested prompts.',
-  ai:'The whole course is about AI, using Microsoft Copilot, the tool CBT approves. It also prepares students for the CCNA v2.0 exam topic on choosing a prompt for network operations (data classification, output format, persona and instructions).',
-  exam:'Supports CCNA v2.0 domain 5 (AI, and network operations and management).',
-  say:'“Anyone can type a question into a chatbot. This course teaches you to get answers you can trust, and to keep company data safe while you do it.”',
-  q:['Is this a programming course?','No. It is about using AI tools well. The programming comes in Algorithmic Thinking with Python.']}
+ {c:'CET1485',n:'Network Essentials',t:1,cr:3,
+  en:{sum:'The networking foundation. Students learn how networks are built and how data moves, aligned to CompTIA Network+ N10-009.',
+   topics:['How LANs, WANs, wireless and cloud networks fit together','The OSI and TCP/IP models, in plain terms','Cabling, connectors and wireless standards','IPv4 and IPv6 addressing and subnetting','Core services such as DHCP and DNS','What switches, routers, firewalls and access points do','Basic network security'],
+   labs:'Network builds in Cisco Packet Tracer, subnetting drills, cabling and wireless exercises, and a short quiz every week.',
+   ai:'Copilot as a study partner that explains networking concepts. Students check every AI answer by hand and in Packet Tracer, and log the AI mistakes they catch.',
+   exam:'Network+ foundations, especially the Networking concepts domain (23% of the exam).',
+   say:'“In your very first course you learn how real networks work, and you build them in a simulator from week one.”',
+   q:['I have never touched a network. Will I be lost?','No. This course assumes no experience and starts from how a home or office network is put together.']},
+  es:{sum:'La base de redes. Los estudiantes aprenden cómo se construyen las redes y cómo viajan los datos, alineado con CompTIA Network+ N10-009.',
+   topics:['Cómo se integran las redes LAN, WAN, inalámbricas y en la nube','Los modelos OSI y TCP/IP, en palabras sencillas','Cableado, conectores y estándares inalámbricos','Direccionamiento y subredes IPv4 e IPv6','Servicios básicos como DHCP y DNS','Qué hacen los switches, routers, firewalls y puntos de acceso','Seguridad básica de redes'],
+   labs:'Construcción de redes en Cisco Packet Tracer, práctica de subredes, ejercicios de cableado e inalámbricos, y un breve examen cada semana.',
+   ai:'Copilot como compañero de estudio que explica conceptos de redes. Los estudiantes verifican cada respuesta de la IA a mano y en Packet Tracer, y registran los errores de la IA que detectan.',
+   exam:'Fundamentos de Network+, en especial el dominio de conceptos de redes (23% del examen).',
+   say:'“Desde su primer curso usted aprende cómo funcionan las redes reales y las construye en un simulador desde la primera semana.”',
+   q:['Nunca he trabajado con redes. ¿Me voy a perder?','No. Este curso no supone experiencia y empieza por cómo se arma la red de una casa o de una oficina.']}},
+ {c:'CET1588',n:'Network+ Certification Prep',t:2,cr:3,
+  en:{sum:'Focused preparation for CompTIA Network+ N10-009, the credential both programs share.',
+   topics:['Networking concepts (23% of the exam)','Network implementation (20%)','Network operations (19%)','Network security (14%)','Network troubleshooting (24%)','Practice with performance-based questions','Timed practice exams'],
+   labs:'Troubleshooting scenarios, performance-based question practice, a personal error log and full practice exams under exam conditions.',
+   ai:'Copilot builds personal study plans and extra practice questions mapped to the official N10-009 objectives. Practice exams are taken without AI.',
+   exam:'CompTIA Network+ N10-009, with the exam at the end of Term 2.',
+   say:'“This course is built around one goal: walking into the Network+ exam ready.”',
+   q:['Is the exam fee included?','Don’t promise it. Refer exam fee and voucher questions to administration or financial aid.']},
+  es:{sum:'Preparación enfocada para CompTIA Network+ N10-009, la credencial que comparten ambos programas.',
+   topics:['Conceptos de redes (23% del examen)','Implementación de redes (20%)','Operaciones de red (19%)','Seguridad de red (14%)','Solución de problemas de red (24%)','Práctica con preguntas de simulación','Exámenes de práctica cronometrados'],
+   labs:'Escenarios de solución de problemas, práctica con simulaciones, un registro personal de errores y exámenes de práctica completos en condiciones de examen.',
+   ai:'Copilot crea planes de estudio personales y preguntas de práctica adicionales alineadas con los objetivos oficiales de N10-009. Los exámenes de práctica se hacen sin IA.',
+   exam:'CompTIA Network+ N10-009, con el examen al final del término 2.',
+   say:'“Este curso tiene una sola meta: que usted llegue listo al examen Network+.”',
+   q:['¿Está incluido el costo del examen?','No lo prometa. Remita las preguntas sobre costos y vouchers a la administración o a ayuda financiera.']}},
+ {c:'CET1661',n:'CCNA 1: Introduction to Networks',t:3,cr:3,
+  en:{sum:'The first of three Cisco Networking Academy courses on the CCNA 200-301 path.',
+   topics:['Network components and protocols','Physical and data link layers, Ethernet switching','IPv4 and IPv6 addressing and subnetting','Transport and application layers','Basic switch and router configuration with Cisco IOS','Network security fundamentals'],
+   labs:'Students configure Cisco switches and routers in Packet Tracer and on lab equipment, then build and test a small network end to end.',
+   ai:'AI as an explainer for Cisco commands and show output. Students read the output first, compare their reading with Copilot’s, and settle any difference in Packet Tracer.',
+   exam:'Cisco CCNA 200-301, part 1 of 3.',
+   say:'“This is where you start working with Cisco equipment, the gear most companies run on.”',
+   q:['Do I need Network+ before CCNA?','The program puts Network+ first because it builds the foundation, but CCNA has no formal prerequisite.']},
+  es:{sum:'El primero de tres cursos de Cisco Networking Academy en la ruta del CCNA 200-301.',
+   topics:['Componentes y protocolos de red','Capas física y de enlace de datos, conmutación Ethernet','Direccionamiento y subredes IPv4 e IPv6','Capas de transporte y de aplicación','Configuración básica de switches y routers con Cisco IOS','Fundamentos de seguridad de redes'],
+   labs:'Los estudiantes configuran switches y routers Cisco en Packet Tracer y con equipos de laboratorio, y luego construyen y prueban una red pequeña de principio a fin.',
+   ai:'La IA como intérprete de comandos Cisco y de resultados de show. Los estudiantes leen primero el resultado, comparan su lectura con la de Copilot y resuelven cualquier diferencia en Packet Tracer.',
+   exam:'Cisco CCNA 200-301, parte 1 de 3.',
+   say:'“Aquí usted empieza a trabajar con equipos Cisco, los que usan la mayoría de las empresas.”',
+   q:['¿Necesito Network+ antes del CCNA?','El programa pone Network+ primero porque construye la base, pero el CCNA no tiene un requisito previo formal.']}},
+ {c:'CTS1380',n:'CCNA 2: Switching, Routing and Wireless Essentials',t:4,cr:2,
+  en:{sum:'Making a company network work: switching and routing, plus wireless. A 2-credit course.',
+   topics:['VLANs and trunking','Inter-VLAN routing','Spanning Tree Protocol and EtherChannel','DHCPv4, DHCPv6 and SLAAC','First-hop redundancy (HSRP)','LAN security such as port security and DHCP snooping','Wireless LAN concepts and controller setup','Static routing'],
+   labs:'Break-fix scenarios in Packet Tracer and on lab gear: students find and repair faults in VLANs, trunks, spanning tree and routing.',
+   ai:'AI-assisted troubleshooting compared with the structured troubleshooting method. Students record each AI hypothesis and the fix they verified themselves.',
+   exam:'Cisco CCNA 200-301, part 2 of 3.',
+   say:'“This is the hands-on core of a network administrator’s job: making the company network work and keeping it working.”',
+   q:['Is this real Cisco training?','Yes. CCNA 1, 2 and 3 follow the Cisco Networking Academy CCNA courses, in order.']},
+  es:{sum:'Hacer que la red de una empresa funcione: conmutación y enrutamiento, además de redes inalámbricas. Curso de 2 créditos.',
+   topics:['VLANs y enlaces troncales','Enrutamiento entre VLANs','Spanning Tree Protocol y EtherChannel','DHCPv4, DHCPv6 y SLAAC','Redundancia de primer salto (HSRP)','Seguridad de LAN, como port security y DHCP snooping','Conceptos de LAN inalámbrica y configuración del controlador','Enrutamiento estático'],
+   labs:'Escenarios de fallas en Packet Tracer y con equipos de laboratorio: los estudiantes encuentran y reparan fallas en VLANs, troncales, spanning tree y enrutamiento.',
+   ai:'Solución de problemas asistida por IA, comparada con el método estructurado. Los estudiantes registran cada hipótesis de la IA y la solución que verificaron por sí mismos.',
+   exam:'Cisco CCNA 200-301, parte 2 de 3.',
+   say:'“Este es el centro práctico del trabajo de un administrador de redes: hacer que la red de la empresa funcione y mantenerla funcionando.”',
+   q:['¿Es formación real de Cisco?','Sí. CCNA 1, 2 y 3 siguen en orden los cursos CCNA de Cisco Networking Academy.']}},
+ {c:'CET1617',n:'CCNA 3: Enterprise Networking, Security and Automation',t:5,cr:3,
+  en:{sum:'Larger networks, security and automation. Completes CCNA 200-301 preparation.',
+   topics:['Single-area OSPFv2 routing','Network security concepts and access control lists','NAT for IPv4','WAN concepts, VPNs and IPsec','Quality of service (QoS)','Network management with SNMP and syslog','Network design and troubleshooting','Virtualization and software-defined networking','Automation with REST APIs and JSON'],
+   labs:'ACL and NAT design checked against written requirements, plus enterprise troubleshooting labs that include a first look at automation.',
+   ai:'AI and machine learning in network operations. From February 3, 2027, the CCNA exam (v2.0) has a full domain on AI and network operations (10%), including the role of agentic AI and choosing prompts for generative AI.',
+   exam:'Cisco CCNA 200-301, part 3 of 3. Exam at the end of Term 5.',
+   say:'“By the end of this course you have covered the entire CCNA, and the newest version of the exam even tests how network teams use AI.”',
+   q:['Which CCNA version will I take?','Anyone taking the exam on or after February 3, 2027 takes CCNA v2.0. Same exam number, same 120 minutes, with AI added.']},
+  es:{sum:'Redes más grandes, seguridad y automatización. Completa la preparación para el CCNA 200-301.',
+   topics:['Enrutamiento OSPFv2 de área única','Conceptos de seguridad de red y listas de control de acceso','NAT para IPv4','Conceptos de WAN, VPN e IPsec','Calidad de servicio (QoS)','Gestión de red con SNMP y syslog','Diseño de redes y solución de problemas','Virtualización y redes definidas por software','Automatización con REST APIs y JSON'],
+   labs:'Diseño de ACL y NAT verificado contra requisitos escritos, además de laboratorios de solución de problemas empresariales que incluyen una primera práctica de automatización.',
+   ai:'IA y aprendizaje automático en las operaciones de red. A partir del 3 de febrero de 2027, el examen CCNA (v2.0) tiene un dominio completo sobre IA y operaciones de red (10%), que incluye el papel de la IA agéntica y cómo elegir prompts para IA generativa.',
+   exam:'Cisco CCNA 200-301, parte 3 de 3. Examen al final del término 5.',
+   say:'“Al terminar este curso usted habrá cubierto todo el CCNA, y la versión más reciente del examen incluso evalúa cómo los equipos de redes usan la IA.”',
+   q:['¿Qué versión del CCNA voy a presentar?','Quien presente el examen el 3 de febrero de 2027 o después presentará el CCNA v2.0: el mismo número de examen y los mismos 120 minutos, con IA incluida.']}},
+ {c:'CET1724',n:'Cloud Networking',t:4,cr:3,
+  en:{sum:'Networking in the cloud with Microsoft Azure and Amazon Web Services, building on Cloud Fundamentals.',
+   topics:['Virtual networks in Azure (VNets) and AWS (VPCs)','Cloud subnets and routing','Security rules that control cloud traffic','Identity and access management (IAM)','Connecting company networks to the cloud','Comparing how Azure and AWS handle the same design'],
+   labs:'Students design and build cloud networks, then review security settings before anything goes live.',
+   ai:'AI-assisted cloud network design. Students find and fix the security gaps in an AI-generated network template before deploying it.',
+   exam:'Builds on the Azure fundamentals (AZ-900 level) covered in Cloud Fundamentals.',
+   say:'“Companies now run networks that live partly in the cloud. This course teaches you to build and secure those too.”',
+   q:['Do I need cloud experience first?','No. Cloud Fundamentals (Azure) in Term 2 comes before this course.']},
+  es:{sum:'Redes en la nube con Microsoft Azure y Amazon Web Services, sobre la base de Cloud Fundamentals.',
+   topics:['Redes virtuales en Azure (VNets) y AWS (VPCs)','Subredes y enrutamiento en la nube','Reglas de seguridad que controlan el tráfico en la nube','Gestión de identidades y accesos (IAM)','Conexión de las redes de la empresa con la nube','Cómo resuelven Azure y AWS el mismo diseño'],
+   labs:'Los estudiantes diseñan y construyen redes en la nube, y revisan la seguridad antes de ponerlas en marcha.',
+   ai:'Diseño de redes en la nube asistido por IA. Los estudiantes encuentran y corrigen las fallas de seguridad de una plantilla de red generada por IA antes de desplegarla.',
+   exam:'Se basa en los fundamentos de Azure (nivel AZ-900) vistos en Cloud Fundamentals.',
+   say:'“Hoy las empresas tienen redes que viven en parte en la nube. Este curso le enseña a construirlas y a protegerlas también.”',
+   q:['¿Necesito experiencia previa en la nube?','No. Cloud Fundamentals (Azure), en el término 2, se toma antes de este curso.']}},
+ {c:'CET1856',n:'Network Automation',t:6,cr:3,
+  en:{sum:'Automating network tasks with Python and Ansible, working through device APIs, instead of configuring devices one at a time. Taken after Algorithmic Thinking with Python.',
+   topics:['Python scripts for network tasks','Ansible playbooks for configuration changes','REST APIs and data formats such as JSON and YAML','Version control with Git','Testing changes in a sandbox before they reach real devices'],
+   labs:'A configuration change automated across lab devices, reviewed, tested in a sandbox and then applied.',
+   ai:'AI-assisted Python and Ansible development, with code review, tests, version control and human sign-off on every change. Every AI-generated line is reviewed before it runs.',
+   exam:'Builds on the automation topics in CCNA 3 and the Python course.',
+   say:'“Automation is what separates a network administrator who keeps up from one who falls behind.”',
+   q:['Do I need to know programming already?','No. Algorithmic Thinking with Python in Term 3 teaches the Python this course uses.']},
+  es:{sum:'Automatizar tareas de red con Python y Ansible, a través de las APIs de los equipos, en lugar de configurar equipo por equipo. Se toma después de Algorithmic Thinking with Python.',
+   topics:['Scripts de Python para tareas de red','Playbooks de Ansible para cambios de configuración','REST APIs y formatos de datos como JSON y YAML','Control de versiones con Git','Pruebas de cambios en un entorno aislado antes de aplicarlos a equipos reales'],
+   labs:'Un cambio de configuración automatizado en varios equipos del laboratorio, revisado, probado en un entorno aislado y luego aplicado.',
+   ai:'Desarrollo en Python y Ansible asistido por IA, con revisión de código, pruebas, control de versiones y aprobación humana de cada cambio. Cada línea generada por IA se revisa antes de ejecutarse.',
+   exam:'Se basa en los temas de automatización de CCNA 3 y en el curso de Python.',
+   say:'“La automatización es lo que distingue al administrador de redes que se mantiene al día del que se queda atrás.”',
+   q:['¿Necesito saber programar?','No. Algorithmic Thinking with Python, en el término 3, enseña el Python que usa este curso.']}},
+ {c:'CAI001',n:'Applied Generative AI',t:4,cr:3,ai1:1,
+  en:{sum:'How to get dependable results from generative AI at work, and how to use it safely. Part of the AI specialization track, applied to network and IT tasks.',
+   topics:['What generative AI tools do well and where they fail','Prompt design: role, task, format, constraints and examples','Context design: giving AI the right documents, configurations and logs','Checking AI output for accuracy and invented answers','Responsible use: privacy, protecting company data, the CBT AI policy and when not to use AI','AI-assisted development and everyday AI workflows'],
+   labs:'Students practice prompt and context design on real network and IT tasks and build a personal library of tested prompts.',
+   ai:'The whole course is about AI, using Microsoft Copilot, the tool CBT approves. It also prepares students for the CCNA v2.0 exam topic on choosing a prompt for network operations (data classification, output format, persona and instructions).',
+   exam:'Supports CCNA v2.0 domain 5 (AI, and network operations and management).',
+   say:'“Anyone can type a question into a chatbot. This course teaches you to get answers you can trust, and to keep company data safe while you do it.”',
+   q:['Is this a programming course?','No. It is about using AI tools well. The programming comes in Algorithmic Thinking with Python.']},
+  es:{sum:'Cómo obtener resultados confiables de la IA generativa en el trabajo y cómo usarla con seguridad. Forma parte de la especialización en IA, aplicada a tareas de redes y TI.',
+   topics:['Qué hacen bien las herramientas de IA generativa y dónde fallan','Diseño de prompts: rol, tarea, formato, restricciones y ejemplos','Diseño de contexto: darle a la IA los documentos, configuraciones y registros correctos','Verificación de la precisión de los resultados y de respuestas inventadas','Uso responsable: privacidad, protección de los datos de la empresa, la política de IA de CBT y cuándo no usar IA','Desarrollo asistido por IA y flujos de trabajo cotidianos con IA'],
+   labs:'Los estudiantes practican el diseño de prompts y de contexto en tareas reales de redes y TI, y crean su propia biblioteca de prompts probados.',
+   ai:'Todo el curso trata sobre IA, con Microsoft Copilot, la herramienta aprobada por CBT. También prepara para el tema del examen CCNA v2.0 sobre cómo elegir un prompt para las operaciones de red (clasificación de datos, formato de salida, rol e instrucciones).',
+   exam:'Apoya el dominio 5 del CCNA v2.0 (IA, y operaciones y gestión de red).',
+   say:'“Cualquiera puede escribirle una pregunta a un chatbot. Este curso le enseña a obtener respuestas confiables y a proteger los datos de la empresa al hacerlo.”',
+   q:['¿Es un curso de programación?','No. Se trata de usar bien las herramientas de IA. La programación se ve en Algorithmic Thinking with Python.']}}
 ];
 const PL=new Set(['CET1485','CET1588','CET1661','CTS1380','CET1724','CET1856']);
-const tabs=document.getElementById('tabs'),sc=document.getElementById('scard');
-tabs.innerHTML=S.map((x,i)=>`<button class="tab${x.ai1?' ai':''}" role="tab" id="tab-${x.c}" data-i="${i}" aria-selected="false">${esc(x.n)}<small>${esc(x.c)} · Term ${x.t}</small></button>`).join('');
-function spot(i){
- const x=S[i];
- tabs.querySelectorAll('.tab').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
- const plan=(x.ai1||!PL.has(x.c))?'':'<span class="plan">planned</span>';
- sc.innerHTML=`<p class="meta">${esc(x.c)} · Term ${x.t} · ${x.cr} credits · ${x.t<=2?'Diploma and associate':'Associate'}</p><h3>${esc(x.n)}</h3><p>${esc(x.sum)}</p>
- <div class="scols"><div><h4>What students learn</h4><ul>${x.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
- <div class="blk" style="margin-top:14px"><h4>Hands-on</h4><p>${esc(x.labs)}</p></div>
- <div class="blk"><h4>Certification link</h4><p>${esc(x.exam)}</p></div></div>
- <div><div class="aibox"><h4>AI in this course${plan}</h4><p>${esc(x.ai)}</p></div>
- <div class="saybox"><h4>How to say it</h4><p>${esc(x.say)}</p></div>
- <div class="blk" style="margin-top:14px"><h4>If a prospect asks</h4><p><b>${esc(x.q[0])}</b><br>${esc(x.q[1])}</p></div></div></div>`;
-}
-tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)spot(+b.dataset.i)});
-tabs.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const cur=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');const n=(cur+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+S.length)%S.length;spot(n);tabs.children[n].focus()});
-spot(0);
-det.addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(!b)return;const i=S.findIndex(x=>x.c===b.dataset.goto);if(i<0)return;spot(i);document.getElementById('courses').scrollIntoView({behavior:'smooth'})});
-
-const NP=[['Networking concepts',23],['Network implementation',20],['Network operations',19],['Network security',14],['Network troubleshooting',24]];
-const CC={v1:[['Network fundamentals',20],['Network access',20],['IP connectivity',25],['IP services',10],['Security fundamentals',15],['Automation and programmability',10]],
- v2:[['Network infrastructure and connectivity',25],['Switching and network access',25],['IP routing',20],['Network services and security',20],['AI, and network operations and management',10,1]]};
-const bars=a=>a.map(([l,p,ai])=>`<div class="bar"><span class="lbl">${esc(l)}</span><span class="pct">${p}%</span><div class="trk"><div class="fill${ai?' ai':''}" style="width:${p*3}%"></div></div></div>`).join('');
-document.getElementById('npbars').innerHTML=bars(NP);
-function ccv(v){document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
- document.getElementById('ccbars').innerHTML=bars(CC[v]);
- document.getElementById('ccnote').textContent=v==='v2'?'The gold bar is new in v2.0. It covers agentic AI in network operations and choosing prompts for generative AI. Students who reach the exam in 2027 or later take this version.':'Current version until February 2, 2027. Its automation domain includes AI and machine learning in network operations.'}
-document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>ccv(b.dataset.v)));
-ccv('v2');
-const form=document.getElementById('fitform'),res=document.getElementById('result');
-function fit(){
- const v=n=>(form.querySelector(`input[name=${n}]:checked`)||{}).value;
- const w=v('when'),d=v('degree'),bg=v('bg'),ai=v('ai');
- if(!w&&!d&&!bg&&!ai){res.innerHTML='<h3>Recommendation</h3><p class="rec">Answer the questions</p><p>Start with the first two. They decide the credential; the others shape what you emphasize.</p>';return}
- let rec,why=[],say;
- const dip=(w==='year'&&d!=='yes');
- if(dip){rec='Diploma: Computer Network Support Specialist';why.push('They want to work soon, and a degree is not a priority.');why.push('If they change their mind, all 24 credits count toward the associate and they start at Term 3.');say='“In two terms you can be ready for IT support work, and if you decide to keep going, nothing is wasted.”'}
- else{rec='Associate in Networking Administration';if(w==='year')why.push('They want to work soon and want a degree: they earn the diploma at the end of Term 2 and can look for support work while they continue.');else why.push('They are ready for two years of study and the stronger administration roles that come with it.');if(d==='yes')why.push('The associate is a degree, and it already includes the diploma.');say='“Two credentials in one path, and the first two terms already prepare you for IT support work.”'}
- if(bg==='none')why.push('No experience is needed. Term 1 starts from the foundations.');
- if(bg==='some')why.push('Their self-taught skills give them a head start in Network Essentials and Network+.');
- if(bg==='work')why.push('Point to the path from help desk to administrator: Windows Server, the CCNA sequence, cloud networking and network automation.');
- if(bg==='cert')why.push('Ask which certification they hold and pass it to the faculty lead, who can advise on where they will move fastest.');
- if(ai==='yes')why.push(dip?'Mention Copilot from Term 1, and that Python, generative AI, data science and network automation come in the associate.':'Highlight Python in Term 3, Applied Generative AI in Term 4, Data Sciences in Term 5 and the AI capstone in Term 6.');
- res.innerHTML=`<h3>Recommendation</h3><p class="rec">${esc(rec)}</p><ul>${why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="say"><b>Lead with:</b> ${esc(say)}</p>`;
-}
-form.addEventListener('change',fit);
-document.getElementById('fitreset').addEventListener('click',()=>{form.reset();fit()});
-fit();
-
+const NP={en:['Networking concepts','Network implementation','Network operations','Network security','Network troubleshooting'],es:['Conceptos de redes','Implementación de redes','Operaciones de red','Seguridad de red','Solución de problemas de red'],p:[23,20,19,14,24]};
+const CC={v1:{en:['Network fundamentals','Network access','IP connectivity','IP services','Security fundamentals','Automation and programmability'],es:['Fundamentos de redes','Acceso a la red','Conectividad IP','Servicios IP','Fundamentos de seguridad','Automatización y programabilidad'],p:[20,20,25,10,15,10]},
+ v2:{en:['Network infrastructure and connectivity','Switching and network access','IP routing','Network services and security','AI, and network operations and management'],es:['Infraestructura y conectividad de red','Conmutación y acceso a la red','Enrutamiento IP','Servicios y seguridad de red','IA, y operaciones y gestión de red'],p:[25,25,20,20,10],ai:4}};
 const F=[
- {k:'experience beginner new',en:['Do I need IT experience?','No. Term 1 starts from the foundations, and every student, diploma or associate, begins there.'],es:['¿Necesito experiencia en tecnología?','No. El primer término empieza desde lo básico, y todos los estudiantes, de diploma o de grado asociado, comienzan ahí.']},
+ {k:'experience beginner new experiencia',en:['Do I need IT experience?','No. Term 1 starts from the foundations, and every student, diploma or associate, begins there.'],es:['¿Necesito experiencia en tecnología?','No. El primer término empieza desde lo básico, y todos los estudiantes, de diploma o de grado asociado, comienzan ahí.']},
  {k:'choose diploma associate which',en:['Which should I choose, the diploma or the associate?','If you want to get to work soon, the diploma. If you want a degree, the associate, which already includes the diploma. The first two terms are the same for both, so you can start and decide later.'],es:['¿Cuál me conviene, el diploma o el grado asociado?','Si usted quiere empezar a trabajar pronto, el diploma. Si quiere un título universitario, el grado asociado, que ya incluye el diploma. Los dos primeros términos son iguales para ambos, así que puede empezar y decidir después.']},
  {k:'continue later transfer credits',en:['Can I finish the diploma and continue later?','Yes. All 24 diploma credits count toward the associate. You start at Term 3 and do not repeat any course.'],es:['¿Puedo terminar el diploma y continuar más adelante?','Sí. Los 24 créditos del diploma cuentan para el grado asociado. Usted empieza en el tercer término y no repite ningún curso.']},
  {k:'long time length duration weeks terms',en:['How long does it take?','The diploma is two terms (8 courses, 24 credits). The associate is six terms, about two years (23 courses, 68 credits). Each course runs four weeks.'],es:['¿Cuánto tiempo toma?','El diploma son dos términos (8 cursos, 24 créditos). El grado asociado son seis términos, aproximadamente dos años (23 cursos, 68 créditos). Cada curso dura cuatro semanas.']},
@@ -474,26 +525,119 @@ const F=[
  {k:'cost tuition price financial aid',en:['How much does it cost?','Connect the prospect with the financial aid office for tuition and aid options.'],es:['¿Cuánto cuesta?','Comunique al prospecto con la oficina de ayuda financiera para conocer la matrícula y las opciones de ayuda.']}
 ];
 const P={en:'“Our networking programs prepare you for the IT jobs that exist today. In two terms you can earn a diploma focused on CompTIA Network+ and be ready for IT support work. If you keep going, every course you took counts toward an associate degree in networking administration, where you add Cisco CCNA, Windows Server, cloud networking and practical AI skills. You learn by doing, in focused four-week courses at our Flagler Campus.”',es:'“Nuestros programas de redes preparan a estudiantes como usted para los empleos de tecnología que existen hoy. En dos términos usted puede obtener un diploma enfocado en CompTIA Network+ y estar listo para trabajar en soporte de TI. Si decide continuar, cada curso que tomó cuenta para un grado asociado en administración de redes, donde suma Cisco CCNA, Windows Server, redes en la nube e inteligencia artificial aplicada. Usted aprende haciendo, en cursos enfocados de cuatro semanas, en nuestro campus de Flagler.”'};
-let lang='en';try{lang=localStorage.getItem('cbt-lang')||'en'}catch(e){}
+const FT={
+ en:{none:['Answer the questions','Start with the first two. They decide the credential; the others shape what you emphasize.'],
+  dip:'Diploma: Computer Network Support Specialist',asc:'Associate in Networking Administration',
+  d1:'They want to work soon, and a degree is not a priority.',d2:'If they change their mind, all 24 credits count toward the associate and they start at Term 3.',dsay:'“In two terms you can be ready for IT support work, and if you decide to keep going, nothing is wasted.”',
+  a1:'They want to work soon and want a degree: they earn the diploma at the end of Term 2 and can look for support work while they continue.',a2:'They are ready for two years of study and the stronger administration roles that come with it.',a3:'The associate is a degree, and it already includes the diploma.',asay:'“Two credentials in one path, and the first two terms already prepare you for IT support work.”',
+  none_bg:'No experience is needed. Term 1 starts from the foundations.',some:'Their self-taught skills give them a head start in Network Essentials and Network+.',work:'Point to the path from help desk to administrator: Windows Server, the CCNA sequence, cloud networking and network automation.',cert:'Ask which certification they hold and pass it to the faculty lead, who can advise on where they will move fastest.',
+  aid:'Mention Copilot from Term 1, and that Python, generative AI, data science and network automation come in the associate.',aia:'Highlight Python in Term 3, Applied Generative AI in Term 4, Data Sciences in Term 5 and the AI capstone in Term 6.'},
+ es:{none:['Responda las preguntas','Empiece por las dos primeras. Ellas definen la credencial; las demás indican qué destacar.'],
+  dip:'Diploma: Computer Network Support Specialist',asc:'Grado asociado: Associate in Networking Administration',
+  d1:'Quiere trabajar pronto y un título no es prioridad.',d2:'Si cambia de opinión, los 24 créditos cuentan para el grado asociado y entra al término 3.',dsay:'“En dos términos usted puede estar listo para trabajar en soporte de TI, y si decide continuar, nada se pierde.”',
+  a1:'Quiere trabajar pronto y quiere un título: obtiene el diploma al final del término 2 y puede buscar trabajo en soporte mientras continúa.',a2:'Está listo para dos años de estudio y para los puestos de administración que eso abre.',a3:'El grado asociado es un título universitario y ya incluye el diploma.',asay:'“Dos credenciales en un solo camino, y los dos primeros términos ya lo preparan para trabajar en soporte de TI.”',
+  none_bg:'No se necesita experiencia. El término 1 empieza desde lo básico.',some:'Lo que aprendió por su cuenta le da ventaja en Network Essentials y Network+.',work:'Muestre el camino de la mesa de ayuda a la administración: Windows Server, la secuencia CCNA, redes en la nube y automatización de redes.',cert:'Pregunte qué certificación tiene y pásela al faculty lead, que puede indicarle dónde avanzará más rápido.',
+  aid:'Mencione Copilot desde el término 1, y que Python, la IA generativa, la ciencia de datos y la automatización de redes vienen en el grado asociado.',aia:'Destaque Python en el término 3, Applied Generative AI en el término 4, Data Sciences en el término 5 y el proyecto final de IA en el término 6.'}
+};
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let lang='en';try{const v=localStorage.getItem('cbt-lang');if(v==='es')lang='es'}catch(e){}
+const L=()=>W[lang];
+const orig={};document.querySelectorAll('[data-i]').forEach(el=>{orig[el.dataset.i]=el.innerHTML});
+const enTitle=document.title;
+
+// pathway
+const lad=document.getElementById('ladder'),det=document.getElementById('detail');
+let curK='1-0',mode='all';
+const codeOf=c=>c==='NEW'?L().newc:c;
+function drawLadder(){
+ lad.innerHTML=T.map(x=>`<div class="term ${x.t<=2?'dip':'asc'} t${x.t}${mode==='dip'&&x.t>2?' dim':''}" data-t="${x.t}"><h3>${L().term} ${x.t}<small>${x.t<=2?L().dip+' · ':''}${x.cr} ${L().cr}</small></h3>${x.c.map((c,i)=>`<button class="chip" data-k="${x.t}-${i}" aria-pressed="${x.t+'-'+i===curK}">${esc(c[1])}</button>`).join('')}${x.ms?`<div class="ms ${x.ms[0]}">${esc(x.ms[1][lang])}</div>`:''}</div>`).join('');
+}
+function show(k){
+ curK=k;const [t,i]=k.split('-').map(Number),c=T[t-1].c[i],d=c[2][lang];
+ lad.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ det.style.borderLeftColor=t<=2?'#E0B840':'';
+ const has=S.some(x=>x.c===c[0]);
+ det.innerHTML=`<div><p class="code">${esc(codeOf(c[0]))} · ${L().term} ${t} · ${t<=2?L().both:L().asc}</p><h3 style="font-size:22px;margin:4px 0 8px">${esc(c[1])}</h3><p>${esc(d[0])}</p>${d[2]?`<p style="margin-top:10px"><b>${L().cert}</b> ${esc(d[2])}</p>`:''}</div><div class="say"><b>${L().say}</b>${esc(d[1])}${has?`<button class="pill" style="margin-top:12px;display:block" data-goto="${esc(c[0])}">${L().full}</button>`:''}</div>`;
+}
+lad.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)show(b.dataset.k)});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+ mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(o=>o.setAttribute('aria-pressed',o===b));
+ lad.querySelectorAll('.term').forEach(el=>el.classList.toggle('dim',mode==='dip'&&+el.dataset.t>2));
+}));
+
+// course details
+const tabs=document.getElementById('tabs'),sc=document.getElementById('scard');
+let curS=0;
+function drawTabs(){tabs.innerHTML=S.map((x,i)=>`<button class="tab${x.ai1?' ai':''}" role="tab" id="tab-${x.c}" data-i="${i}" aria-selected="${i===curS}">${esc(x.n)}<small>${esc(x.c)} · ${L().term} ${x.t}</small></button>`).join('')}
+function spot(i){
+ curS=i;const x=S[i],d=x[lang];
+ tabs.querySelectorAll('.tab').forEach((b,k)=>b.setAttribute('aria-selected',k===i));
+ const plan=(x.ai1||!PL.has(x.c))?'':`<span class="plan">${L().plan}</span>`;
+ sc.innerHTML=`<p class="meta">${esc(x.c)} · ${L().term} ${x.t} · ${x.cr} ${L().credits} · ${x.t<=2?L().both:L().asc}</p><h3>${esc(x.n)}</h3><p>${esc(d.sum)}</p>
+ <div class="scols"><div><h4>${L().learn}</h4><ul>${d.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <div class="blk" style="margin-top:14px"><h4>${L().hands}</h4><p>${esc(d.labs)}</p></div>
+ <div class="blk"><h4>${L().certl}</h4><p>${esc(d.exam)}</p></div></div>
+ <div><div class="aibox"><h4>${L().ai}${plan}</h4><p>${esc(d.ai)}</p></div>
+ <div class="saybox"><h4>${L().say}</h4><p>${esc(d.say)}</p></div>
+ <div class="blk" style="margin-top:14px"><h4>${L().asks}</h4><p><b>${esc(d.q[0])}</b><br>${esc(d.q[1])}</p></div></div></div>`;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)spot(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const n=(curS+(e.key==='ArrowDown'||e.key==='ArrowRight'?1:-1)+S.length)%S.length;spot(n);tabs.children[n].focus()});
+det.addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(!b)return;const i=S.findIndex(x=>x.c===b.dataset.goto);if(i<0)return;spot(i);document.getElementById('courses').scrollIntoView({behavior:'smooth'})});
+
+// exams
+let curV='v2';
+const bars=(names,p,ai)=>names.map((l,i)=>`<div class="bar"><span class="lbl">${esc(l)}</span><span class="pct">${p[i]}%</span><div class="trk"><div class="fill${ai===i?' ai':''}" style="width:${p[i]*3}%"></div></div></div>`).join('');
+function drawBars(){
+ document.getElementById('npbars').innerHTML=bars(NP[lang],NP.p,-1);
+ const c=CC[curV];document.getElementById('ccbars').innerHTML=bars(c[lang],c.p,c.ai===undefined?-1:c.ai);
+ document.getElementById('ccnote').textContent=curV==='v2'?L().ccv2:L().ccv1;
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===curV));
+}
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{curV=b.dataset.v;drawBars()}));
+
+// fit finder
+const form=document.getElementById('fitform'),res=document.getElementById('result');
+function fit(){
+ const v=n=>(form.querySelector(`input[name=${n}]:checked`)||{}).value;
+ const w=v('when'),d=v('degree'),bg=v('bg'),ai=v('ai'),s=FT[lang];
+ if(!w&&!d&&!bg&&!ai){res.innerHTML=`<h3>${L().rec}</h3><p class="rec">${esc(s.none[0])}</p><p>${esc(s.none[1])}</p>`;return}
+ let rec,why=[],say;const dip=(w==='year'&&d!=='yes');
+ if(dip){rec=s.dip;why.push(s.d1,s.d2);say=s.dsay}
+ else{rec=s.asc;why.push(w==='year'?s.a1:s.a2);if(d==='yes')why.push(s.a3);say=s.asay}
+ if(bg==='none')why.push(s.none_bg);if(bg==='some')why.push(s.some);if(bg==='work')why.push(s.work);if(bg==='cert')why.push(s.cert);
+ if(ai==='yes')why.push(dip?s.aid:s.aia);
+ res.innerHTML=`<h3>${L().rec}</h3><p class="rec">${esc(rec)}</p><ul>${why.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="say"><b>${L().lead}</b> ${esc(say)}</p>`;
+}
+form.addEventListener('change',fit);
+document.getElementById('fitreset').addEventListener('click',()=>{form.reset();fit()});
+
+// answers and pitch
 const faq=document.getElementById('faq'),q=document.getElementById('q');
 function renderFaq(){
  const s=q.value.trim().toLowerCase();
  const list=F.filter(f=>!s||(f.k+' '+f.en.join(' ')+' '+f.es.join(' ')).toLowerCase().includes(s));
- faq.innerHTML=list.length?list.map(f=>`<details><summary>${esc(f[lang][0])}</summary><p>${esc(f[lang][1])}</p></details>`).join(''):'<p class="empty">No question matches. Try a shorter word.</p>';
+ faq.innerHTML=list.length?list.map(f=>`<details><summary>${esc(f[lang][0])}</summary><p>${esc(f[lang][1])}</p></details>`).join(''):`<p class="empty">${L().empty}</p>`;
 }
-function setLang(l){lang=l;try{localStorage.setItem('cbt-lang',l)}catch(e){}
- document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
- document.getElementById('pitchtext').textContent=P[l];
- document.getElementById('copybtn').textContent=l==='es'?'Copiar texto':'Copy pitch';
- renderFaq();}
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
 q.addEventListener('input',renderFaq);
-setLang(lang==='es'?'es':'en');
 document.getElementById('copybtn').addEventListener('click',async e=>{
- const b=e.currentTarget,old=b.textContent;
- try{await navigator.clipboard.writeText(P[lang]);b.textContent=lang==='es'?'Copiado':'Copied'}catch(err){b.textContent=lang==='es'?'Seleccione el texto para copiar':'Select the text to copy'}
- setTimeout(()=>{b.textContent=old},1800);
+ const b=e.currentTarget;
+ try{await navigator.clipboard.writeText(P[lang]);b.textContent=L().copied}catch(err){b.textContent=L().sel}
+ setTimeout(()=>{b.textContent=L().copy},1800);
 });
+
+function setLang(l){
+ lang=l;try{localStorage.setItem('cbt-lang',l)}catch(e){}
+ document.documentElement.lang=l;document.title=l==='es'?U.title:enTitle;
+ document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(el.closest('#tabs'))return;el.innerHTML=l==='es'&&U[k]!==undefined?U[k]:orig[k]});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ q.placeholder=L().ph;q.setAttribute('aria-label',l==='es'?'Buscar preguntas':'Search questions');
+ document.getElementById('pitchtext').textContent=P[l];document.getElementById('copybtn').textContent=L().copy;
+ drawLadder();show(curK);drawTabs();spot(curS);drawBars();fit();renderFaq();
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+setLang(lang);
 }
 </script>
 </body>
